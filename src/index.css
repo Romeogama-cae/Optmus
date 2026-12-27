@@ -1,0 +1,263 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-optimus-navy: #000073;
+  --color-optimus-deep: #020638;
+  --color-optimus-visor: #070b2e;
+  --color-optimus-cobalt: #0040cc;
+  --color-optimus-blue: #0052ff;
+  --color-optimus-cyan: #28c6ff;
+  --color-optimus-sky: #38bdf8;
+  --color-optimus-amber: #f59e0b;
+  --color-optimus-ceramic: #f4f7fc;
+  --color-optimus-surface: #ffffff;
+  --color-optimus-line: #dce4f0;
+  --color-optimus-muted: #52607a;
+
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Smooth hero walkthrough keyframes (compositor-only transforms & opacity) */
+@keyframes heroPhoneFloatFront {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(-5deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(-4deg);
+  }
+}
+
+@keyframes heroPhoneFloatBack {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(8deg);
+  }
+  50% {
+    transform: translate3d(0, 8px, 0) rotate(9.2deg);
+  }
+}
+
+@keyframes heroSceneEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(14px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroTapRipple {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.45);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+@keyframes heroRowReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroStrokeDraw {
+  from {
+    stroke-dashoffset: 240;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-hero-float-front {
+  animation: heroPhoneFloatFront 6.5s ease-in-out infinite;
+}
+
+.animate-hero-float-back {
+  animation: heroPhoneFloatBack 7.5s ease-in-out infinite;
+}
+
+.animate-hero-scene {
+  animation: heroSceneEnter 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-row {
+  animation: heroRowReveal 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-stroke {
+  stroke-dasharray: 240;
+  animation: heroStrokeDraw 1200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-hero-ripple {
+  animation: heroTapRipple 900ms cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-hero-fade-up {
+  animation: heroFadeUp 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Smooth streaming technology image columns in hero (compositor-only) */
+@keyframes techStreamUp {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes techStreamDown {
+  0% {
+    transform: translate3d(0, -50%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes techLightStreak {
+  0% {
+    transform: translate3d(-40%, 0, 0);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.9;
+  }
+  55% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(240%, -180%, 0);
+    opacity: 0;
+  }
+}
+
+.animate-tech-stream-up {
+  animation: techStreamUp 28s linear infinite;
+}
+
+.animate-tech-stream-down {
+  animation: techStreamDown 32s linear infinite;
+}
+
+.animate-tech-streak {
+  animation: techLightStreak 5.5s ease-in-out infinite;
+}
+
+.animate-tech-streak-delayed {
+  animation: techLightStreak 7s ease-in-out 2.2s infinite;
+}
+
+.hero-paused {
+  animation-play-state: paused !important;
+}
+
+/* Custom subtle scrollbars for ledger tables and assistant panel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 115, 0.14);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 115, 0.28);
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.42);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #optimus-invoice-print,
+  #optimus-invoice-print *,
+  #optimus-receipt-print,
+  #optimus-receipt-print * {
+    visibility: visible;
+  }
+  #optimus-invoice-print,
+  #optimus-receipt-print {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 24px;
+    background: #ffffff !important;
+    color: #070b2e !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  #optimus-receipt-print {
+    max-width: 360px !important;
+    margin: 0 auto !important;
+    color: #111827 !important;
+    padding: 18px 16px !important;
+  }
+}

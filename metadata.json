@@ -1,0 +1,6 @@
+{
+  "name": "Optimus Stock",
+  "description": "Gestion de stock, ventes, dettes clients et assistant intelligent en temps réel pour petits commerces. Un projet CAEX.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
